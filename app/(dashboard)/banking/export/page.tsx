@@ -74,9 +74,9 @@ export default function BankingExportPage() {
   }, [hasBankingExport]);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
-        title="Dashboard"
+        title="Bank Files"
         organizations={organizations}
         selectedOrganizationId={selectedOrganizationId}
         onOrganizationChange={setSelectedOrganizationId}

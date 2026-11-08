@@ -38,7 +38,7 @@ export const MENU_SIDEBAR: MenuConfig = [
     icon: Building,
     requiredRole: "finance",
     children: [
-      { title: "Dashboard", path: "/banking/export" },
+      { title: "Bank Files", path: "/banking/export" },
       { title: "Payments", path: "/banking/transactions" },
       { title: "ERP Sync", path: "/banking/reconciliation" },
       { title: "Accounts", path: "/banking/accounts" },
