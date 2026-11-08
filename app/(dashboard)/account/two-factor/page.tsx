@@ -304,7 +304,7 @@ export default function TwoFactorSettingsPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))] flex items-center justify-center">
+      <div className="flex-1 bg-[rgb(var(--page-bg))] flex items-center justify-center">
         <Card className="p-6 max-w-md">
           <div className="flex items-center gap-3 text-destructive mb-4">
             <AlertTriangle className="h-5 w-5" />
@@ -325,7 +325,7 @@ export default function TwoFactorSettingsPage() {
   const enabledCount = methods.filter((m) => isMethodEnabled(m)).length;
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Two-Factor Authentication"
         subtitle="Add an extra layer of security to your account"

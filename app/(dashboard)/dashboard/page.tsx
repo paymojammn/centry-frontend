@@ -244,7 +244,7 @@ export default function DashboardPage() {
   const pipelineMax = Math.max(...pipeline.map(p => p.count || 1));
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title={greeting}
         organizations={organizations}
@@ -333,6 +333,7 @@ export default function DashboardPage() {
               </span>
             </div>
             <ContentCard noPadding>
+              <div className="table-scroll-container">
               <table className="table-professional">
                 <thead>
                   <tr>
@@ -359,6 +360,7 @@ export default function DashboardPage() {
                   })}
                 </tbody>
               </table>
+              </div>
             </ContentCard>
           </div>
 

@@ -203,7 +203,7 @@ export default function PayInPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Pay In"
         subtitle="Request money from a single number, or collect from many at once"

@@ -104,7 +104,7 @@ export default function DisbursementsPage() {
       : disbursements.filter((d) => d.docstatus === value).length;
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Disbursements"
         subtitle="Loan Disbursement documents mirrored from your ERP"
@@ -227,7 +227,7 @@ export default function DisbursementsPage() {
               </p>
             </div>
           ) : (
-            <>
+            <div className="table-scroll-container"><div className="min-w-[760px]">
               <div className="grid grid-cols-12 gap-3 px-6 py-2.5 text-[11px] font-normal text-muted-foreground uppercase tracking-[0.06em] border-b border-border">
                 <div className="col-span-2">Date</div>
                 <div className="col-span-2">Document</div>
@@ -237,7 +237,7 @@ export default function DisbursementsPage() {
                 <div className="col-span-1">Status</div>
                 <div className="col-span-1"></div>
               </div>
-              <div className="divide-y divide-border max-h-[calc(100vh-320px)] overflow-y-auto">
+              <div className="divide-y divide-border">
                 {filtered.map((d) => (
                   <div
                     key={d.id}
@@ -298,7 +298,7 @@ export default function DisbursementsPage() {
                   </div>
                 ))}
               </div>
-            </>
+            </div></div>
           )}
         </ContentCard>
       </div>

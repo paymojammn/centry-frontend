@@ -279,7 +279,7 @@ export default function InvoicesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Invoices"
         subtitle="Sales invoices and receivables"

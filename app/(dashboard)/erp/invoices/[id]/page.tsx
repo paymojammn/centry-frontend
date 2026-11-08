@@ -49,7 +49,7 @@ export default function InvoiceDetailPage() {
 
   if (error || !invoice) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))] flex items-center justify-center">
+      <div className="flex-1 bg-[rgb(var(--page-bg))] flex items-center justify-center">
         <div className="text-center">
           <AlertCircle className="h-10 w-10 text-destructive mx-auto mb-3" />
           <p className="text-sm font-medium text-foreground mb-1">Invoice not found</p>
@@ -82,7 +82,7 @@ export default function InvoiceDetailPage() {
   const amountDue = parseFloat(invoice.amount_due);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       {/* Header */}
       <div className="bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="px-6 py-3">

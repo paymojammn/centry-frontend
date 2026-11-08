@@ -293,7 +293,7 @@ export default function BillsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       {/* Header */}
       <PageHeader
         title="Bills"

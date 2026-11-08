@@ -46,10 +46,10 @@ export function Main({ children }: { children: React.ReactNode }) {
     <>
       {!isMobile && <Sidebar />}
 
-      <div className="wrapper flex grow flex-col">
+      <div className="wrapper flex grow flex-col min-w-0">
         <Header />
 
-        <main id="main-content" className="grow pt-5">
+        <main id="main-content" className="grow pt-5 min-w-0 flex flex-col bg-[rgb(var(--page-bg))]">
           {children}
         </main>
 

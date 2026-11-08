@@ -146,6 +146,7 @@ function StatementTransactions({ fileImportId }: { fileImportId: number }) {
   }
 
   return (
+    <div className="table-scroll-container">
     <table className="w-full table-professional">
       <thead>
         <tr>
@@ -195,5 +196,6 @@ function StatementTransactions({ fileImportId }: { fileImportId: number }) {
         })}
       </tbody>
     </table>
+    </div>
   );
 }

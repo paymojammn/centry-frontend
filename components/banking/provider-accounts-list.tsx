@@ -213,6 +213,7 @@ export function ProviderAccountsList({ organizationId }: ProviderAccountsListPro
   return (
     <>
       {header}
+      <div className="table-scroll-container">
       <table className="w-full table-professional">
         <thead>
           <tr className="border-b border-border bg-muted/50">
@@ -321,6 +322,7 @@ export function ProviderAccountsList({ organizationId }: ProviderAccountsListPro
           ))}
         </tbody>
       </table>
+      </div>
 
       <Dialog open={!!editing} onOpenChange={(open) => !open && setEditing(null)}>
         <DialogContent className="sm:max-w-md">

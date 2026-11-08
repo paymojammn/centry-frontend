@@ -138,7 +138,7 @@ export default function CollectionsPage() {
   const overdueRows = rows.filter((r) => r.days_overdue > 0);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Collections"
         subtitle="Loans with installments due — the daily collection run"
@@ -207,7 +207,7 @@ export default function CollectionsPage() {
               </p>
             </div>
           ) : (
-            <>
+            <div className="table-scroll-container"><div className="min-w-[760px]">
               <div className="grid grid-cols-12 gap-3 px-6 py-2.5 text-[11px] font-normal text-muted-foreground uppercase tracking-[0.06em] border-b border-border">
                 <div className="col-span-2">Loan</div>
                 <div className="col-span-3">Applicant</div>
@@ -217,7 +217,7 @@ export default function CollectionsPage() {
                 <div className="col-span-1 text-right">DPD</div>
                 <div className="col-span-1"></div>
               </div>
-              <div className="divide-y divide-border max-h-[calc(100vh-320px)] overflow-y-auto">
+              <div className="divide-y divide-border">
                 {rows.map((row) => (
                   <div
                     key={row.loan_id}
@@ -272,7 +272,7 @@ export default function CollectionsPage() {
                   </div>
                 ))}
               </div>
-            </>
+            </div></div>
           )}
         </ContentCard>
       </div>

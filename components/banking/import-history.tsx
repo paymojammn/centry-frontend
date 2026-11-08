@@ -105,6 +105,7 @@ export function ImportHistory({ onSelectImport, selectedImportId, organizationId
           <p className="text-xs text-muted-foreground/60 mt-1">Upload a bank file to get started</p>
         </div>
       ) : (
+        <div className="table-scroll-container">
         <table className="w-full table-professional">
           <thead>
             <tr className="border-b border-border bg-muted/50">
@@ -164,6 +165,7 @@ export function ImportHistory({ onSelectImport, selectedImportId, organizationId
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

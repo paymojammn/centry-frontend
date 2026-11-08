@@ -427,7 +427,7 @@ export default function BankReconciliationPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="ERP Sync"
         breadcrumbs={[

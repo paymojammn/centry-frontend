@@ -148,7 +148,7 @@ export default function ExpensesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Expenses"
         subtitle="Manage petty cash and employee reimbursements"

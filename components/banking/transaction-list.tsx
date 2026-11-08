@@ -172,6 +172,7 @@ export function TransactionList({ fileImportId, organizationId }: TransactionLis
           <p className="text-xs text-muted-foreground/60 mt-1">Try adjusting your filters</p>
         </div>
       ) : (
+        <div className="table-scroll-container">
         <table className="w-full table-professional">
           <thead>
             <tr className="border-b border-border bg-muted/50">
@@ -223,6 +224,7 @@ export function TransactionList({ fileImportId, organizationId }: TransactionLis
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

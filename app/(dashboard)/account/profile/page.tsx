@@ -109,7 +109,7 @@ export default function ProfilePage() {
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+      <div className="flex-1 bg-[rgb(var(--page-bg))]">
         <PageHeader title="Profile" />
         <div className="px-6 py-6">
           <EmptyState
@@ -129,7 +129,7 @@ export default function ProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Profile"
         subtitle="Manage your account details"

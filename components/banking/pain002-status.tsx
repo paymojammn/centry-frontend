@@ -241,7 +241,7 @@ function StatusDetail({ status }: { status: PaymentExportStatus }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mb-3 text-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3 text-sm">
         <div>
           <span className="text-muted-foreground">Message ID:</span>
           <p className="font-mono text-xs text-foreground truncate" title={status.message_id}>

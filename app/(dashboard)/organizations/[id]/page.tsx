@@ -305,7 +305,7 @@ export default function OrganizationDetailsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       {/* Header Section */}
       <div className="bg-background/95 backdrop-blur-sm border-b border-border px-6 py-3 flex items-center justify-between gap-4">
         <div className="space-y-1">
@@ -481,7 +481,7 @@ export default function OrganizationDetailsPage() {
                   ))}
                 </div>
               ) : members && members.length > 0 ? (
-                <div className="table-professional">
+                <div className="table-scroll-container">
                   <table className="table-professional">
                     <thead>
                       <tr className="border-b border-border">
@@ -593,7 +593,7 @@ export default function OrganizationDetailsPage() {
                   ))}
                 </div>
               ) : departments && departments.length > 0 ? (
-                <div className="table-professional">
+                <div className="table-scroll-container">
                   <table className="table-professional">
                     <thead>
                       <tr className="border-b border-border">
@@ -949,7 +949,7 @@ function InfoRow({
   );
 }function OrganizationDetailsSkeleton() {
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))] px-6 py-6 space-y-6">
+    <div className="flex-1 bg-[rgb(var(--page-bg))] px-6 py-6 space-y-6">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 bg-muted animate-pulse rounded-lg" />

@@ -183,7 +183,7 @@ export default function LoanDetailPage() {
 
   if (isLoading || !loan) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))] px-6 py-8 space-y-4">
+      <div className="flex-1 bg-[rgb(var(--page-bg))] px-6 py-8 space-y-4">
         <Skeleton className="h-10 w-64" />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
@@ -205,7 +205,7 @@ export default function LoanDetailPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title={loan.erpnext_name}
         subtitle={`${loan.applicant_name || loan.applicant}${loan.loan_product ? ` · ${loan.loan_product}` : ""} · ${loan.status}`}
@@ -279,7 +279,7 @@ export default function LoanDetailPage() {
                 hint="The schedule appears here after the loan is disbursed in your ERP and synced."
               />
             ) : (
-              <>
+              <div className="table-scroll-container"><div className="min-w-[640px]">
                 <div className="grid grid-cols-12 gap-3 px-6 py-2.5 text-[11px] font-normal text-muted-foreground uppercase tracking-[0.06em] border-b border-border">
                   <div className="col-span-1">#</div>
                   <div className="col-span-3">Due date</div>
@@ -288,7 +288,7 @@ export default function LoanDetailPage() {
                   <div className="col-span-2 text-right">Total</div>
                   <div className="col-span-2 text-right">Balance</div>
                 </div>
-                <div className="divide-y divide-border max-h-[calc(100vh-380px)] overflow-y-auto">
+                <div className="divide-y divide-border">
                   {loan.schedule_rows.map((row) => {
                     const overdue = row.payment_date < today;
                     return (
@@ -318,7 +318,7 @@ export default function LoanDetailPage() {
                     );
                   })}
                 </div>
-              </>
+              </div></div>
             ))}
 
           {section === "repayments" &&
@@ -329,7 +329,7 @@ export default function LoanDetailPage() {
                 hint="Use Record repayment to post a collection against this loan."
               />
             ) : (
-              <>
+              <div className="table-scroll-container"><div className="min-w-[640px]">
                 <div className="grid grid-cols-12 gap-3 px-6 py-2.5 text-[11px] font-normal text-muted-foreground uppercase tracking-[0.06em] border-b border-border">
                   <div className="col-span-2">Date</div>
                   <div className="col-span-4">Document</div>
@@ -337,7 +337,7 @@ export default function LoanDetailPage() {
                   <div className="col-span-2">Status</div>
                   <div className="col-span-1"></div>
                 </div>
-                <div className="divide-y divide-border max-h-[calc(100vh-380px)] overflow-y-auto">
+                <div className="divide-y divide-border">
                   {loan.repayments.map((rp) => (
                     <div
                       key={rp.id}
@@ -373,7 +373,7 @@ export default function LoanDetailPage() {
                     </div>
                   ))}
                 </div>
-              </>
+              </div></div>
             ))}
 
           {section === "disbursements" &&
@@ -384,7 +384,7 @@ export default function LoanDetailPage() {
                 hint="Use Disburse to post a payout against this loan."
               />
             ) : (
-              <>
+              <div className="table-scroll-container"><div className="min-w-[640px]">
                 <div className="grid grid-cols-12 gap-3 px-6 py-2.5 text-[11px] font-normal text-muted-foreground uppercase tracking-[0.06em] border-b border-border">
                   <div className="col-span-2">Date</div>
                   <div className="col-span-4">Document</div>
@@ -392,7 +392,7 @@ export default function LoanDetailPage() {
                   <div className="col-span-2">Status</div>
                   <div className="col-span-1"></div>
                 </div>
-                <div className="divide-y divide-border max-h-[calc(100vh-380px)] overflow-y-auto">
+                <div className="divide-y divide-border">
                   {loan.disbursements.map((db) => (
                     <div
                       key={db.id}
@@ -428,7 +428,7 @@ export default function LoanDetailPage() {
                     </div>
                   ))}
                 </div>
-              </>
+              </div></div>
             ))}
         </ContentCard>
       </div>

@@ -63,7 +63,7 @@ export default function BankRegistryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Banks"
       >

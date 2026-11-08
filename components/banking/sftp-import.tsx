@@ -358,6 +358,7 @@ export function SFTPImport({ organizationId, onImportComplete }: SFTPImportProps
             <p className="text-sm text-muted-foreground">No files found</p>
           </div>
         ) : (
+          <div className="table-scroll-container">
           <table className="w-full table-professional">
             <thead>
               <tr className="border-b border-border bg-muted/50">
@@ -407,6 +408,7 @@ export function SFTPImport({ organizationId, onImportComplete }: SFTPImportProps
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
@@ -419,6 +421,7 @@ export function SFTPImport({ organizationId, onImportComplete }: SFTPImportProps
               <h3 className="text-sm font-medium text-foreground">Recent Downloads</h3>
             </div>
           </div>
+          <div className="table-scroll-container">
           <table className="w-full table-professional">
             <thead>
               <tr className="border-b border-border bg-muted/50">
@@ -450,6 +453,7 @@ export function SFTPImport({ organizationId, onImportComplete }: SFTPImportProps
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

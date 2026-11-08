@@ -20,7 +20,7 @@ export default function ApprovalsPage() {
   }, [organizations, selectedOrganizationId]);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Approvals"
         subtitle="Maker-checker + segregation of duties for bill payments."

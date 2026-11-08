@@ -273,7 +273,7 @@ export default function MtnCertificationPage() {
   }, [selectedAccount]);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="MTN MoMo — SIT Sign-off"
         subtitle="Run the MTN Open API SIT scenarios against a provider account, then export the filled SIT CSVs for go-live sign-off. Fires real sandbox transactions."

@@ -421,7 +421,7 @@ export function PaymentReconciliationItem({
                   </div>
 
                   {/* Matches Table */}
-                  <div className="border rounded-lg overflow-hidden">
+                  <div className="border rounded-lg overflow-x-auto">
                     <table className="w-full table-professional">
                       <thead className="bg-muted border-b">
                         <tr>

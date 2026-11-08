@@ -639,7 +639,7 @@ export default function OnegateSignoffPage() {
 
   // -------- Render --------
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="OneGate Sign-off"
         subtitle="Complete one paid transaction per deposit / payout method you'll use in production. Sandbox-only."

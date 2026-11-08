@@ -135,7 +135,7 @@ export default function PaymentsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Mobile Money"
         subtitle="Match mobile money transactions with invoices and bills"

@@ -127,7 +127,7 @@ export default function WalletPage() {
 
   if (!organizations || organizations.length === 0) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+      <div className="flex-1 bg-[rgb(var(--page-bg))]">
         <PageHeader title="Wallet" subtitle="Manage your department wallet" />
         <div className="px-6 py-6">
           <div className="text-center">
@@ -146,7 +146,7 @@ export default function WalletPage() {
 
   if (!wallets || wallets.length === 0) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+      <div className="flex-1 bg-[rgb(var(--page-bg))]">
         <PageHeader title="Wallet" subtitle="Manage your department wallet">
           {/* Organization Selector - always show when multiple orgs */}
           {organizations.length > 1 && (
@@ -202,7 +202,7 @@ export default function WalletPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Wallet"
         subtitle={`Manage transfers for ${selectedWallet?.name || 'your department'}`}

@@ -73,7 +73,7 @@ export default function BillDetailPage() {
   const StatusIcon = statusInfo.icon;
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       {/* Header */}
       <div className="bg-background/95 backdrop-blur-sm border-b border-border px-6 py-3 flex items-center gap-4">
         <Button
@@ -363,7 +363,7 @@ function InfoRow({ label, value, icon }: InfoRowProps) {
 // Loading Skeleton
 function BillDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))] px-6 py-6 space-y-6">
+    <div className="flex-1 bg-[rgb(var(--page-bg))] px-6 py-6 space-y-6">
       <div className="flex items-center gap-4">
         <div className="h-10 w-10 bg-muted animate-pulse rounded-lg" />
         <div className="flex-1 space-y-2">

@@ -43,7 +43,7 @@ export default function OrganizationsPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+      <div className="flex-1 bg-[rgb(var(--page-bg))]">
         <PageHeader
           title="Organizations"
           subtitle="Manage your organizations and teams"
@@ -63,7 +63,7 @@ export default function OrganizationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Organizations"
         subtitle="Manage your organizations and teams"

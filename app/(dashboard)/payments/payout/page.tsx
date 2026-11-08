@@ -310,7 +310,7 @@ export default function PayOutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Pay Out"
         subtitle="Send money to a single number, or disburse to many at once"

@@ -120,6 +120,7 @@ export function ApprovalWorkflowsList({ organizationId }: ApprovalWorkflowsListP
         </Button>
       </div>
 
+      <div className="table-scroll-container">
       <table className="w-full table-professional">
         <thead>
           <tr className="border-b border-border bg-muted/50">
@@ -196,6 +197,7 @@ export function ApprovalWorkflowsList({ organizationId }: ApprovalWorkflowsListP
           ))}
         </tbody>
       </table>
+      </div>
 
       {/* Create / Edit dialog */}
       <WorkflowEditor

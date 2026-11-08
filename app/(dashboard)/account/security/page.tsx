@@ -259,7 +259,7 @@ export default function SecurityPage() {
   const otherSessions = sessions.filter(s => !s.is_current);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Security"
         subtitle="Manage your account security and monitor activity"

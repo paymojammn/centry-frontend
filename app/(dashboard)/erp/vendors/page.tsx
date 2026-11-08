@@ -137,7 +137,7 @@ export default function VendorsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Contacts"
         subtitle="Manage vendors, suppliers, and customers"
@@ -274,6 +274,7 @@ function ContactsTable({ contacts }: ContactsTableProps) {
   };
 
   return (
+    <div className="table-scroll-container">
     <table className="table-professional w-full">
       <thead>
         <tr>
@@ -330,5 +331,6 @@ function ContactsTable({ contacts }: ContactsTableProps) {
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

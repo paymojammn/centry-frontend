@@ -338,7 +338,7 @@ export default function OzowSignoffPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Ozow Sign-off"
         subtitle="Drive Ozow's production-enablement checklist. Sandbox-only."

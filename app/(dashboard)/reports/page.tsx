@@ -71,7 +71,7 @@ function ReportCard({
           <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{description}</p>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-px border-y border-border bg-border">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-px border-y border-border bg-border">
         {stats.map((s) => (
           <div key={s.label} className="bg-card px-6 py-4">
             <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{s.label}</p>

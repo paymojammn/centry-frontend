@@ -114,7 +114,7 @@ export default function LendingPage() {
   const currency = loans[0]?.currency || "UGX";
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--page-bg))]">
+    <div className="flex-1 bg-[rgb(var(--page-bg))]">
       <PageHeader
         title="Loan Book"
         subtitle="Loans synced from your ERP"
@@ -223,7 +223,7 @@ export default function LendingPage() {
               </p>
             </div>
           ) : (
-            <>
+            <div className="table-scroll-container"><div className="min-w-[720px]">
               <div className="grid grid-cols-12 gap-3 px-6 py-2.5 text-[11px] font-normal text-muted-foreground uppercase tracking-[0.06em] border-b border-border">
                 <div className="col-span-2">Loan</div>
                 <div className="col-span-3">Applicant</div>
@@ -232,7 +232,7 @@ export default function LendingPage() {
                 <div className="col-span-1">Next due</div>
                 <div className="col-span-2">Status</div>
               </div>
-              <div className="divide-y divide-border max-h-[calc(100vh-300px)] overflow-y-auto">
+              <div className="divide-y divide-border">
                 {filteredLoans.map((loan: Loan) => (
                   <Link
                     key={loan.id}
@@ -276,7 +276,7 @@ export default function LendingPage() {
                   </Link>
                 ))}
               </div>
-            </>
+            </div></div>
           )}
         </ContentCard>
       </div>
