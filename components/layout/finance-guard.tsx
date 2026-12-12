@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, ReactNode } from 'react';
-import { useCurrentUser } from '@/hooks/use-user';
+import { ReactNode } from 'react';
+import { useCurrentUser, useHasFinanceAccess } from '@/hooks/use-user';
 import { NoAccess } from '@/components/layout/no-access';
 import { ScreenLoader } from '@/components/screen-loader';
 
@@ -10,15 +10,10 @@ interface FinanceGuardProps {
 }
 
 export function FinanceGuard({ children }: FinanceGuardProps) {
-  const { data: user, isLoading } = useCurrentUser();
-
-  const isFinanceOrAdmin = useMemo(() => {
-    if (!user) return false;
-    if (user.role === 'finance') return true;
-    return user.organizations?.some(
-      (o) => o.membership_role === 'owner' || o.membership_role === 'admin',
-    );
-  }, [user]);
+  const { isLoading } = useCurrentUser();
+  // Finance role, org owner/admin, superuser, or any finance permission
+  // (initiator / approver / manager roles included) — see useHasFinanceAccess.
+  const isFinanceOrAdmin = useHasFinanceAccess();
 
   if (isLoading) {
     return <ScreenLoader />;
@@ -28,7 +23,7 @@ export function FinanceGuard({ children }: FinanceGuardProps) {
     return (
       <NoAccess
         title="Finance Access Required"
-        description="This section is restricted to finance team members. Only users with the finance role can access bills, payments, and banking features."
+        description="This section is restricted to finance team members: the finance role, organization owners and admins, or a role with payment permissions (initiator, approver, manager). Ask an organization owner to change your role under Organizations › Members."
         feature="Finance"
       />
     );

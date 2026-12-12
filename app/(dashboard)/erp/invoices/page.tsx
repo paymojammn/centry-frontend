@@ -11,7 +11,7 @@
 
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { useInvoices, useCollectionEvents, useInvoiceStats } from '@/hooks/use-invoices';
@@ -38,7 +38,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { StatCard } from '@/components/layout/stat-card';
 import { ContentCard } from '@/components/layout/content-card';
 import { STATUS_COLORS, formatCompactNumber } from '@/lib/theme';
-import { useCurrentUser } from '@/hooks/use-user';
+import { useHasPermission } from '@/hooks/use-user';
 import CollectInvoiceModal from '@/components/invoices/CollectInvoiceModal';
 import CollectionsQueue from '@/components/invoices/CollectionsQueue';
 import { CreditCard } from 'lucide-react';
@@ -88,19 +88,9 @@ export default function InvoicesPage() {
   const [activeTab, setActiveTab] = useState<'invoices' | 'collections'>('invoices');
 
   const { data: organizationsResponse, isLoading: orgsLoading } = useOrganizations();
-  const { data: user } = useCurrentUser();
-
-  const canCollect = useMemo(() => {
-    if (!user) return false;
-    // Org owners/admins have all permissions
-    if (user.organizations?.some(
-      (o: any) => o.membership_role === 'owner' || o.membership_role === 'admin',
-    )) return true;
-    // Check explicit invoices.collect permission
-    return user.organizations?.some(
-      (o: any) => o.permissions?.invoices?.collect === true,
-    );
-  }, [user]);
+  // invoices.collect: owner/admin, an explicit grant, or a platform
+  // superuser — same rule the backend applies when collecting.
+  const canCollect = useHasPermission('invoices.collect');
   const { data: erpConnectionsResponse } = useERPConnections(selectedOrganizationId || null);
   const { mutate: syncSales, isPending: isSyncing } = useSyncInvoices();
 

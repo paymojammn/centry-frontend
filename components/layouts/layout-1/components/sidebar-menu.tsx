@@ -23,24 +23,18 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useCurrentUser, useOrgFeatures } from '@/hooks/use-user';
+import { useHasFinanceAccess, useOrgFeatures } from '@/hooks/use-user';
 import { filterMenuByFeatures } from '@/lib/features';
 import { useLayout } from './context';
 
 export function SidebarMenu() {
   const pathname = usePathname();
-  const { data: user } = useCurrentUser();
   const { hasFeature } = useOrgFeatures();
   const { sidebarCollapse } = useLayout();
 
-  // Check if user is finance role or an org owner/admin (bypass)
-  const isFinanceOrAdmin = useMemo(() => {
-    if (!user) return false;
-    if (user.role === 'finance') return true;
-    return user.organizations?.some(
-      (o) => o.membership_role === 'owner' || o.membership_role === 'admin',
-    );
-  }, [user]);
+  // Finance role, org owner/admin, superuser, or any finance permission —
+  // same rule as FinanceGuard so the menu never links to a blocked page.
+  const isFinanceOrAdmin = useHasFinanceAccess();
 
   // Filter menu items by role, then by the selected organization's features
   // (items and whole groups whose children are all off disappear), then
