@@ -11,14 +11,14 @@
 
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { useBills, useBillStats } from '@/hooks/use-bills';
 import { usePaymentPipelineStats } from '@/hooks/use-banking';
 import { useSyncBills, useERPConnections } from '@/hooks/use-erp';
 import { useOrganizations } from '@/hooks/use-organization';
-import { useCurrentUser } from '@/hooks/use-user';
+import { useHasPermission } from '@/hooks/use-user';
 import {
   FileText,
   Search,
@@ -163,20 +163,10 @@ export default function BillsPage() {
   }, [searchParams]);
 
   const { data: organizationsResponse, isLoading: orgsLoading } = useOrganizations();
-  const { data: user } = useCurrentUser();
-
-  // Check if user has payments.create permission (finance creator, owner, or admin)
-  const canCreatePayment = useMemo(() => {
-    if (!user) return false;
-    // Org owners/admins have all permissions
-    if (user.organizations?.some(
-      (o) => o.membership_role === 'owner' || o.membership_role === 'admin',
-    )) return true;
-    // Check explicit payments.create permission
-    return user.organizations?.some(
-      (o) => o.permissions?.payments?.create === true,
-    );
-  }, [user]);
+  // payments.create: owner/admin, a role whose defaults include it
+  // (initiator), an explicit grant, or a platform superuser — same rule the
+  // backend applies to POST /bills/pay.
+  const canCreatePayment = useHasPermission('payments.create');
 
   const billFilters = {
     ...filters,

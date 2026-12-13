@@ -90,19 +90,58 @@ export function membershipHasPermission(
 }
 
 /**
- * Check if the current user has a specific permission (e.g., 'payments.approve')
- * in any of their organizations. Owners and admins automatically have all
- * permissions; other roles fall back to their role defaults.
+ * Whether `user` holds `app.action` in any organization. Platform superusers
+ * hold everything, exactly like User.has_organization_permission.
  */
-export function useHasPermission(permissionCode: string): boolean {
-  const { data: user } = useCurrentUser();
+export function userHasPermission(
+  user: Pick<UserProfile, 'is_superuser' | 'organizations'> | null | undefined,
+  permissionCode: string,
+): boolean {
   if (!user) return false;
-
+  if (user.is_superuser) return true;
   return (
     user.organizations?.some((org) =>
       membershipHasPermission(org.membership_role, org.permissions, permissionCode),
     ) ?? false
   );
+}
+
+/**
+ * Check if the current user has a specific permission (e.g., 'payments.approve')
+ * in any of their organizations. Owners, admins and superusers automatically
+ * have all permissions; other roles fall back to their role defaults.
+ */
+export function useHasPermission(permissionCode: string): boolean {
+  const { data: user } = useCurrentUser();
+  return userHasPermission(user, permissionCode);
+}
+
+/**
+ * Permissions that make someone a finance user: holding any of them unlocks
+ * the Bills / Invoices / Payments / Banking sections, so maker-checker roles
+ * (initiator, approver, manager) can reach the buttons their role grants.
+ */
+export const FINANCE_PERMISSIONS = [
+  'payments.create',
+  'payments.approve',
+  'payments.export',
+  'invoices.collect',
+  'invoices.approve',
+  'banking.export',
+];
+
+export function userHasFinanceAccess(
+  user: Pick<UserProfile, 'role' | 'is_superuser' | 'organizations'> | null | undefined,
+): boolean {
+  if (!user) return false;
+  if (user.role === 'finance') return true;
+  return FINANCE_PERMISSIONS.some((code) => userHasPermission(user, code));
+}
+
+/** Finance role, org owner/admin, superuser, or any finance permission. */
+export function useHasFinanceAccess(): boolean {
+  const { data: user } = useCurrentUser();
+  return userHasFinanceAccess(user);
 }
 
 // ---------------------------------------------------------------------------
